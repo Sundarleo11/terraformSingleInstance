@@ -6,7 +6,7 @@ provider "aws" {
 }
 
 terraform {
-  required_version = "<= 1.3.14" #Forcing which version of Terraform needs to be used
+  required_version = ">= 1.3.14" #Forcing which version of Terraform needs to be used
   required_providers {
     aws = {
       version = "<= 5.0.0" #Forcing which version of plugin needs to be used.
@@ -20,7 +20,7 @@ resource "aws_vpc" "default" {
     enable_dns_hostnames = true
     tags = {
         Name = "${var.vpc_name}"
-	Owner = "Sreeharsha Veerapalli"
+	Owner = "Sundar"
 	environment = "${var.environment}"
     }
 }
@@ -35,7 +35,7 @@ resource "aws_internet_gateway" "default" {
 resource "aws_subnet" "subnet1-public" {
     vpc_id = "${aws_vpc.default.id}"
     cidr_block = "${var.public_subnet1_cidr}"
-    availability_zone = "us-east-1a"
+    availability_zone = "ap-southeast-2a"
 
     tags = {
         Name = "${var.public_subnet1_name}"
@@ -45,7 +45,7 @@ resource "aws_subnet" "subnet1-public" {
 resource "aws_subnet" "subnet2-public" {
     vpc_id = "${aws_vpc.default.id}"
     cidr_block = "${var.public_subnet2_cidr}"
-    availability_zone = "us-east-1b"
+    availability_zone = "ap-southeast-2b"
 
     tags = {
         Name = "${var.public_subnet2_name}"
@@ -55,7 +55,7 @@ resource "aws_subnet" "subnet2-public" {
 resource "aws_subnet" "subnet3-public" {
     vpc_id = "${aws_vpc.default.id}"
     cidr_block = "${var.public_subnet3_cidr}"
-    availability_zone = "us-east-1c"
+    availability_zone = "ap-southeast-2c"
 
     tags = {
         Name = "${var.public_subnet3_name}"
@@ -104,17 +104,17 @@ resource "aws_security_group" "allow_all" {
 
 # data "aws_ami" "my_ami" {
 #      most_recent      = true
-#      #name_regex       = "^mavrick"
+#      #name_regex       = "^sundar"
 #      owners           = ["721834156908"]
 # }
 
 
 # resource "aws_instance" "web-1" {
 #     ami = var.imagename
-#     #ami = "ami-0d857ff0f5fc4e03b"
+#     #ami = "ami-0956c0e8f810294ef"
 #     #ami = "${data.aws_ami.my_ami.id}"
 #     availability_zone = "us-east-1a"
-#     instance_type = "t2.micro"
+#     instance_type = "t3.micro"
 #     key_name = "LaptopKey"
 #     subnet_id = "${aws_subnet.subnet1-public.id}"
 #     vpc_security_group_ids = ["${aws_security_group.allow_all.id}"]
@@ -122,7 +122,7 @@ resource "aws_security_group" "allow_all" {
 #     tags = {
 #         Name = "Server-1"
 #         Env = "Prod"
-#         Owner = "Sree"
+#         Owner = "local-admin"
 # 	CostCenter = "ABCD"
 #     }
 # }
