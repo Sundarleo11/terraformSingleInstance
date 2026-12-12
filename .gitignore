@@ -1,3 +1,5 @@
-echo terraform.tfvars>> .gitignore
-echo *.tfstate>> .gitignore
-echo *.tfstate.*>> .gitignore
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+crash.log
